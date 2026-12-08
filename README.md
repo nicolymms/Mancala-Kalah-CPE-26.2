@@ -43,7 +43,7 @@ Não é necessário instalar ferramentas externas adicionais para executar o jog
 A estrutura do projeto está organizada da seguinte forma:
 
 ```text
-Mancala-Kalah/
+Mancala-Kalah-CPE-26.2/
 │
 ├── mancala.py
 ├── README.md
@@ -76,20 +76,23 @@ cd Mancala-Kalah-CPE-26.2
 
 ## 1.4 Instalação das dependências
 
-No Windows, utilizando o PowerShell, para criar um ambiente virtual na pasta do projeto:
+**No Windows, utilizando o CMD (Prompt de Comando):**
 
-```powershell
+Para criar um ambiente virtual na pasta do projeto:
+
+```cmd
 py -m venv .venv
 ```
+
 Para ativar o ambiente virtual:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+```cmd
+.venv\Scripts\activate.bat
 ```
 
 Com o ambiente virtual ativado, instale as dependências:
 
-```powershell
+```cmd
 python -m pip install -r requirements.txt
 ```
 
