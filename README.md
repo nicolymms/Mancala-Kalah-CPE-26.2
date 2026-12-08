@@ -1,12 +1,12 @@
 # Mancala Kalah
 
-## 2.1 Descrição do projeto
+## 1.1 Descrição do projeto
 
 **Autora:** Nicoly Mariano Muniz de Souza
 
 Este projeto consiste no desenvolvimento de uma versão digital do jogo de tabuleiro Mancala Kalah, a partir da lógica construída em Python com o framework em Flask, HTML e CSS.
 
-O objetivo do jogo é conquistar a maior quantidade de sementes em seu depósito ou Kalah ao final da partida. A aplicação permite que dois jogadores participem da mesma partida, alternando suas jogadas por meio de uma interface acessada pelo navegador.
+O objetivo do jogo é conquistar a maior quantidade de sementes em seu depósito (Kalah) ao final da partida. A aplicação permite que dois jogadores participem da mesma partida, alternando suas jogadas por meio de uma interface acessada pelo navegador.
 
 O programa recebe a casa selecionada pelo jogador, verifica se a jogada é válida e processa a distribuição das sementes conforme as regras do Mancala Kalah. Em seguida, apresenta o tabuleiro atualizado e as informações da partida na interface. Além disso, a aplicação apresenta informações sobre o desempenho dos jogadores, incluindo estatísticas de capturas e jogadas extras.
 
@@ -25,7 +25,7 @@ O programa recebe a casa selecionada pelo jogador, verifica se a jogada é váli
 - Estatísticas de capturas e jogadas extras.
 - Opção de reiniciar a partida.
 
-## 2.2 Requisitos de instalação
+## 1.2 Requisitos de instalação
 
 Para executar o projeto, são necessários:
 
@@ -62,7 +62,7 @@ Identificação dos arquivos:
 - `requirements.txt`: contém as dependências necessárias para executar o projeto.
 - `.gitignore`: define os arquivos e pastas que não devem ser enviados ao repositório.
 
-## 2.3 Clonagem do repositório
+## 1.3 Clonagem do repositório
 
 Para obter o projeto, abra um terminal e execute os comandos abaixo, substituindo o endereço pelo link real do repositório:
 
@@ -71,7 +71,7 @@ git clone https://github.com/nicolymms/Mancala-Kalah-CPE-26.2.git
 cd Mancala-Kalah-CPE-26.2
 ```
 
-## 2.4 Instalação das dependências
+## 1.4 Instalação das dependências
 
 No Windows, utilizando o PowerShell, para criar um ambiente virtual na pasta do projeto:
 
@@ -110,7 +110,7 @@ python -m pip install -r requirements.txt
 
 As bibliotecas e suas versões estão especificadas no arquivo `requirements.txt`.
 
-## 2.5 Execução e uso
+## 1.5 Execução e uso
 
 Com o ambiente virtual ativado, execute o arquivo principal do projeto:
 
@@ -124,7 +124,7 @@ http://127.0.0.1:5000/
 
 ### Exemplo de uso
 
-Ao acessar a aplicação, o usuário visualiza o tabuleiro inicial do Mancala Kalah, com quatro sementes em cada uma das doze casas e os dois depósitos vazios.
+Após o acesso da aplicação, o usuário visualiza o tabuleiro inicial do Mancala Kalah, com quatro sementes em cada uma das doze casas e os dois depósitos (Kalah) vazios.
 
 O jogador que inicia a partida é escolhido aleatoriamente pelo programa.
 
@@ -138,7 +138,7 @@ Quando uma das fileiras fica vazia, a partida é encerrada, as sementes restante
 
 O usuário também pode reiniciar a partida, iniciando um novo jogo com o sorteio de um novo jogador inicial.
 
-## 2.6 Arquivos e configurações
+## 1.6 Arquivos e configurações
 
 Não são necessários arquivos de dados externos, planilhas, chaves de API ou configurações adicionais para executar o jogo.
 
@@ -146,7 +146,7 @@ As dependências externas estão listadas no arquivo `requirements.txt`.
 
 O módulo `random`, utilizado para realizar o sorteio do jogador inicial, pertence à biblioteca padrão do Python e não precisa ser instalado separadamente.
 
-## 3. Teste de execução
+## 2. Teste de execução
 
 **Ambiente de teste:**
 
