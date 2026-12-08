@@ -1,0 +1,547 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #f4eee2;
+    color: #34432f;
+    font-family: Arial, sans-serif;
+}
+
+/* TÍTULO */
+
+h1 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: #34432f;
+    margin-bottom: 15px;
+}
+
+/* VEZ DO JOGADOR */
+
+.vez-jogador {
+    width: fit-content;
+    margin: 0 auto 35px;
+    padding: 12px 35px;
+    border: 2px solid #c6c0a0;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* TABULEIRO */
+
+.tabuleiro {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #70452b, #98613a, #70452b);
+    border: 5px solid #59351f;
+    border-radius: 35px;
+    box-shadow: 0 12px 20px rgba(55, 35, 20, 0.3);
+}
+
+/* DEPÓSITOS */
+
+.deposito {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 115px;
+    min-height: 240px;
+    padding: 15px;
+    background: linear-gradient(145deg, #4b2b19, #75472a);
+    border: 3px solid #b68a5e;
+    border-radius: 65px;
+    color: #fff0d7;
+    text-align: center;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.deposito p {
+    margin: 8px 0;
+    font-weight: bold;
+}
+
+/* ÁREA DOS JOGADORES */
+
+.area-jogadores {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+.jogador {
+    width: 100%;
+    text-align: center;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.jogador h3 {
+    width: fit-content;
+    min-width: 220px;
+    margin: 0 auto 15px;
+    padding: 9px 25px;
+    background-color: #34432f;
+    color: #f4eee2;
+    border-radius: 25px;
+    font-family: Georgia, serif;
+}
+
+/* CASAS */
+
+.linha-casas {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.casa-form {
+    margin: 0;
+}
+
+.casa {
+    width: 105px;
+    height: 115px;
+    border: 3px solid #b68a5e;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #754c2e, #3f2415);
+    color: #fff0d7;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.casa:hover:not(:disabled) {
+    transform: translateY(-5px);
+    border-color: #d7bd8c;
+}
+
+.casa:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* MENSAGENS */
+
+.mensagem {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 18px;
+    border: 2px solid #c6c0a0;
+    border-radius: 20px;
+    background-color: #e8e5d1;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sementes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 8px auto;
+    width: 38px;
+}
+
+.semente {
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 25%, #fff0d0, #d6b982);
+    border-radius: 50%;
+    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.quantidade {
+    font-size: 12px;
+    color: #fff0d7;
+}
+
+/* HISTÓRICO DE MOVIMENTOS */
+.historico {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px 30px;
+    background-color: #e8e5d1;
+    border: 2px solid #c6c0a0;
+    border-radius: 20px;
+    box-shadow: 0 5px 12px rgba(55, 35, 20, 0.12);
+}
+
+.historico h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #34432f;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.historico p {
+    margin: 0;
+    padding: 12px 15px;
+    color: #34432f;
+    font-size: 16px;
+    border-bottom: 1px solid #c6c0a0;
+}
+
+.historico p:last-child {
+    border-bottom: none;
+}
+
+/* ÁREA COM ROLAGEM */
+.historico {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+/* PLACAR */
+.placar {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 20px 25px;
+    background-color: #e8e5d1;
+    border: 2px solid #c6c0a0;
+    border-radius: 20px;
+    box-shadow: 0 5px 12px rgba(55, 35, 20, 0.12);
+    text-align: center;
+}
+
+.placar h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #34432f;
+    font-family: Georgia, serif;
+}
+
+.placar p {
+    color: #34432f;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+/* PLACAR */
+.placar {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 20px 25px;
+    background-color: #e8e5d1;
+    border: 2px solid #c6c0a0;
+    border-radius: 20px;
+    box-shadow: 0 5px 12px rgba(55, 35, 20, 0.12);
+    text-align: center;
+}
+
+.placar h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #34432f;
+    font-family: Georgia, serif;
+}
+
+/* CARTÕES DOS JOGADORES */
+.pontuacoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pontuacao-jogador {
+    flex: 1;
+    padding: 15px;
+    background-color: #d6d0b8;
+    border: 2px solid #c6c0a0;
+    border-radius: 15px;
+    color: #34432f;
+}
+
+.vez-atual {
+    border: 3px solid #657b57;
+    box-shadow: 0 0 8px rgba(83, 107, 69, 0.20);
+    background-color: #c2c9ad;
+}
+
+.pontuacao-jogador h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.pontuacao-jogador p {
+    margin: 8px 0 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.pontuacao-jogador span {
+    font-size: 13px;
+}
+
+/* DESTAQUE DO LÍDER */
+.pontuacao-jogador.lider {
+    background-color: #34432f;
+    border-color: #34432f;
+    color: #f5f0df;
+}
+
+/* MENSAGEM DO PLACAR */
+.situacao-placar {
+    margin-top: 15px;
+    color: #34432f;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.situacao-placar p {
+    margin-bottom: 0;
+}
+
+/* CONTADOR DE MOVIMENTOS */
+.contador {
+    max-width: 500px;
+    margin: 15px auto 25px;
+    padding: 10px 20px;
+    background-color: #e8e5d1;
+    border: 2px solid #c6c0a0;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.contador p {
+    margin: 0;
+    color: #34432f;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* BOTÃO DE REINICIAR */
+.botao-reiniciar {
+    display: block;
+    margin: 20px auto 30px;
+    padding: 12px 30px;
+
+    background-color: #34432f;
+    color: #f5f0df;
+
+    border: 2px solid #34432f;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.botao-reiniciar:hover {
+    background-color: #526747;
+    border-color: #526747;
+    transform: scale(1.04);
+}
+
+/* Resultado final da partida */
+.resultado-final {
+    background-color: #e5ead8;
+    border: 2px solid #aab69a;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 35px auto;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
+}
+
+.resultado-final h2 {
+    color: #35432e;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.resultado-final h3 {
+    color: #536b45;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+/* Pontuações finais */
+.pontuacao-final {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.pontuacao-final p {
+    background-color: #f4f0df;
+    color: #414735;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Regras do jogo */
+.regras {
+    background-color: #f4f0df;
+    border: 1px solid #c9c5ae;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    color: #414735;
+}
+
+.regras summary {
+    font-size: 18px;
+    font-weight: bold;
+    color: #536b45;
+    cursor: pointer;
+}
+
+.conteudo-regras {
+    margin-top: 15px;
+}
+
+.conteudo-regras h3 {
+    color: #536b45;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+.conteudo-regras p {
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.movimento {
+    background-color: #f4f0df;
+    border: 1px solid #d6d0b8;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    color: #414735;
+}
+
+.movimento p {
+    margin: 8px 0;
+}
+
+.evento {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 4px 5px 0 0;
+}
+
+.captura-evento {
+    background-color: #d6d0b8;
+    color: #35432e;
+}
+
+.jogada-extra-evento {
+    background-color: #c2c9ad;
+    color: #354b32;
+}
+
+
+/* ESTATÍSTICAS DA PARTIDA */
+
+.estatisticas {
+    background-color: #f8f5ed;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.estatisticas h2 {
+    text-align: center;
+    color: #344d3c;
+    margin-bottom: 20px;
+}
+
+.estatisticas-gerais {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.estatistica {
+    background-color: #e5eadf;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    flex: 1;
+}
+
+.estatistica h3 {
+    font-size: 28px;
+    color: #344d3c;
+    margin: 0;
+}
+
+.estatistica p {
+    color: #555;
+    margin-bottom: 0;
+}
+
+.estatisticas > h3 {
+    color: #344d3c;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.estatisticas table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.estatisticas th,
+.estatisticas td {
+    padding: 12px;
+    border-bottom: 1px solid #d5d9ce;
+}
+
+.estatisticas th {
+    background-color: #344d3c;
+    color: white;
+}
+
+.estatisticas td {
+    color: #444;
+}
+
+@media (max-width: 500px) {
+    .estatisticas-gerais {
+        flex-direction: column;
+    }
+
+    .estatisticas {
+        padding: 15px;
+        overflow-x: auto;
+    }
+}

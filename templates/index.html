@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Mancala Kalah</title>
+</head>
+
+
+<body>
+
+    <h1>Mancala Kalah</h1>
+
+    <details class="regras">
+        <summary>Como jogar?</summary>
+
+        <div class="conteudo-regras">
+            <h3>Objetivo</h3>
+            <p>
+                Conseguir acumular mais sementes no seu depósito
+                do que o adversário.
+            </p>
+
+            <h3>Preparação</h3>
+            <p>
+                Cada jogador possui 6 casas e um depósito.
+                No início, cada casa contém 4 sementes.
+            </p>
+
+            <h3>Como funciona uma jogada?</h3>
+            <p>
+                Escolha uma casa do seu lado que contenha sementes.
+                Todas as sementes dessa casa serão distribuídas,
+                uma por uma, no sentido anti-horário.
+            </p>
+            <p>
+                O depósito do adversário deve ser pulado durante
+            a distribuição.
+            </p>
+
+            <h3>Jogada extra</h3>
+            <p>
+                Se a última semente cair no seu próprio depósito,
+            você ganha outra jogada.
+            </p>
+
+            <h3>Captura de sementes</h3>
+            <p>
+                Se a última semente cair em uma casa vazia do seu
+            lado e a casa oposta do adversário tiver sementes,
+            você captura todas as sementes dessas duas casas
+            e as coloca no seu depósito.
+            </p>
+
+            <h3>Fim da partida</h3>
+            <p>
+                A partida termina quando todas as casas de um
+            dos jogadores ficam vazias. As sementes restantes
+            são transferidas para o depósito do outro jogador.
+            </p>
+            <p>
+                Vence quem tiver mais sementes no depósito.
+            Se os dois tiverem a mesma quantidade, ocorre
+            um empate.
+            </p>
+        </div>
+    </details>
+
+    <h2>Vez do jogador {{ player }}</h2>
+
+    <div class="placar">
+
+        <h2>Placar</h2>
+
+        <div class="pontuacoes">
+
+            <div class="pontuacao-jogador {% if lider == 1 %}lider{% endif %} {% if player == 1 and not resultado %}vez-atual{% endif %}">
+                <h3>Jogador 1</h3>
+                <p>{{ tabuleiro[6] }}</p>
+                <span>sementes</span>
+            </div>
+
+            <div class="pontuacao-jogador {% if lider == 2 %}lider{% endif %} {% if player == 2 and not resultado %}vez-atual{% endif %}">
+                <h3>Jogador 2</h3>
+                <p>{{ tabuleiro[13] }}</p>
+                <span>sementes</span>
+            </div>
+
+        </div>
+
+        <div class="situacao-placar">
+            {% if lider == 1 %}
+                <p>Jogador 1 está na frente!</p>
+            {% elif lider == 2 %}
+                <p>Jogador 2 está na frente!</p>
+            {% elif lider == 0 %}
+                <p>Empate!</p>
+            {% else %}
+                <p>Aguardando primeiras jogadas...</p>
+    
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="contador">
+        <p>Movimentos realizados: {{ movimentos }}</p>
+    </div>
+
+    <form action="{{ url_for('reiniciar') }}" method="POST">
+        <button type="submit" class="botao-reiniciar">
+            Reiniciar partida
+        </button>
+    </form>
+
+    <div class="tabuleiro" id="tabuleiro">
+
+        <!-- Depósito do jogador 2 -->
+        <div class="deposito">
+            <p>Depósito<br>Jogador 2</p>
+            <h2>{{ tabuleiro[13] }}</h2>
+        </div>
+
+        <div class="area-jogadores">
+
+            <!-- Jogador 2 -->
+            <div class="jogador {% if player == 2 and not resultado %}vez-atual{% endif %}">
+                <h3>Jogador 2</h3>
+
+                <div class="linha-casas">
+                    {% for casa in casas_p2 %}
+                        {% set i = 13 - casa %}
+
+                        <form method="POST" action="#tabuleiro" class="casa-form">
+                            <button type="submit"
+                                name="casa"
+                                value="{{ i }}"
+                                class="casa"
+                                {% if resultado or i not in casas_validas %}disabled{% endif %}>
+                                Casa {{ casa }}
+                                <div class="sementes">
+                                    {% for semente in range(tabuleiro[i]) %}
+                                        <span class="semente"></span>
+                                    {% endfor %}
+                                </div>
+
+                                <span class="quantidade">{{ tabuleiro[i] }}</span>
+                            </button>
+                        </form>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Jogador 1 -->
+            <div class="jogador {% if player == 1 and not resultado %}vez-atual{% endif %}">
+                <h3>Jogador 1</h3>
+
+                <div class="linha-casas">
+                    {% for casa in casas_p1 %}
+                        {% set i = casa - 1 %}
+
+                        <form method="POST" action="#tabuleiro" class="casa-form">
+                            <button type="submit"
+                                name="casa"
+                                value="{{ i }}"
+                                class="casa"
+                                {% if resultado or i not in casas_validas %}disabled{% endif %}>
+                                Casa {{ casa }}
+                                <div class="sementes">
+                                    {% for semente in range(tabuleiro[i]) %}
+                                        <span class="semente"></span>
+                                    {% endfor %}
+                                </div>
+
+                                <span class="quantidade">{{ tabuleiro[i] }}</span>
+                            </button>
+                        </form>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Depósito do jogador 1 -->
+        <div class="deposito">
+            <p>Depósito<br>Jogador 1</p>
+            <h2>{{ tabuleiro[6] }}</h2>
+        </div>
+
+    </div>
+
+    <div class="historico">
+        <h2>Histórico de movimentos</h2>
+
+        {% if historico %}
+            {% for movimento in historico %}
+                <div class="movimento">
+                    <strong>Movimento {{ loop.index }}:</strong>
+
+                    <p>Jogador {{ movimento.jogador }} - Casa {{ movimento.casa }}</p>
+
+                    {% if movimento.captura > 0 %}
+                        <span class="evento captura-evento">
+                            Capturou {{ movimento.captura }} sementes!
+                        </span>
+                    {% endif %}
+
+                    {% if movimento.jogada_extra %}
+                        <span class="evento jogada-extra-evento">
+                            Jogada extra
+                        </span>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhuma jogada realizada ainda.</p>
+        {% endif %}
+    </div>
+
+    {% if mensagem %}
+        <div class="mensagem">
+            {{ mensagem }}
+        </div>
+    {% endif %}
+
+    <!-- Resultado final -->
+    {% if resultado %}
+        <div class="resultado-final">
+            <h2>Obrigada por jogar!</h2>
+
+            {% if "JOGADOR 1" in resultado %}
+                <h3> Jogador 1 venceu!</h3>
+
+            {% elif "JOGADOR 2" in resultado %}
+                <h3>Jogador 2 venceu!</h3>
+
+            {% else %}
+                <h3>A partida terminou empatada!</h3>
+            {% endif %}
+
+            <div class="pontuacao-final">
+                <p><strong>Jogador 1:</strong> {{ tabuleiro[6] }} sementes</p>
+                <p><strong>Jogador 2:</strong> {{ tabuleiro[13] }} sementes</p>
+            </div>
+        </div>
+        
+        <div class="estatisticas">
+
+            <h2>Estatísticas da partida</h2>
+
+            <div class="estatisticas-gerais">
+
+                <div class="estatistica">
+                    <h3>{{ movimentos }}</h3>
+                    <p>Movimentos realizados</p>
+                </div>
+
+                <div class="estatistica">
+                    <h3>{{ capturas_p1 + capturas_p2 }}</h3>
+                    <p>Capturas realizadas</p>
+                </div>
+
+            </div>
+
+            <h3>Desempenho dos jogadores</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Estatística</th>
+                        <th>Jogador 1</th>
+                        <th>Jogador 2</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Capturas</td>
+                        <td>{{ capturas_p1 }}</td>
+                        <td>{{ capturas_p2 }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Jogadas extras</td>
+                        <td>{{ jogadas_extras_p1 }}</td>
+                        <td>{{ jogadas_extras_p2 }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sementes no depósito</td>
+                        <td>{{ tabuleiro[6] }}</td>
+                        <td>{{ tabuleiro[13] }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+
+    {% endif %}
+
+</body>
+</html>
