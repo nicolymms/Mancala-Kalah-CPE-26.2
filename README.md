@@ -151,14 +151,20 @@ O módulo `random`, utilizado para realizar o sorteio do jogador inicial, perten
 
 ## 2. Teste de execução
 
-**Ambiente de teste:**
+**Ambiente utilizado no teste:**
 
 - Sistema operacional: Windows 10 Pro (versão 22H2).
 - Versão do Python: 3.14.3.
 - Dependências: instaladas por meio do arquivo `requirements.txt`.
 
-O teste consiste em clonar o repositório em uma nova pasta,
-criar um ambiente virtual, instalar as dependências e
-inicializar a aplicação pelo comando `python mancala.py`.
+**Procedimento realizado:**
 
-Após o teste, serão registrados os resultados da execução, incluindo o acesso à aplicação pelo navegador e o funcionamento das principais regras do jogo.
+O repositório foi clonado em uma nova pasta, permitindo testar uma cópia obtida diretamente do GitHub. Em seguida, foi criado um novo ambiente virtual e instaladas as dependências especificadas no arquivo `requirements.txt`.
+
+A aplicação foi iniciada pelo comando `python mancala.py` e acessada pelo navegador por meio do endereço `http://127.0.0.1:5000/`.
+
+**Resultado do teste:**
+
+A instalação das dependências e a inicialização da aplicação ocorreram corretamente. A página inicial e os arquivos de estilização foram carregados com sucesso. Também foram verificadas as principais funcionalidades do jogo, incluindo distribuição e captura de sementes, jogadas extras, histórico de movimentos, estatísticas e reinício da partida.
+
+Todos os testes foram realizados com sucesso.
