@@ -6,7 +6,7 @@
 
 Este projeto consiste no desenvolvimento de uma versão digital do jogo de tabuleiro Mancala Kalah, a partir da lógica construída em Python com o framework em Flask, HTML e CSS.
 
-O objetivo do jogo é conquistar a maior quantidade de sementes em seu depósito ou kalah ao final da partida. A aplicação permite que dois jogadores participem da mesma partida, alternando suas jogadas por meio de uma interface acessada pelo navegador.
+O objetivo do jogo é conquistar a maior quantidade de sementes em seu depósito ou Kalah ao final da partida. A aplicação permite que dois jogadores participem da mesma partida, alternando suas jogadas por meio de uma interface acessada pelo navegador.
 
 O programa recebe a casa selecionada pelo jogador, verifica se a jogada é válida e processa a distribuição das sementes conforme as regras do Mancala Kalah. Em seguida, apresenta o tabuleiro atualizado e as informações da partida na interface. Além disso, a aplicação apresenta informações sobre o desempenho dos jogadores, incluindo estatísticas de capturas e jogadas extras.
 
