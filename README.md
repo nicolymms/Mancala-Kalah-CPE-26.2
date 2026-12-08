@@ -4,7 +4,7 @@
 
 **Autora:** Nicoly Mariano Muniz de Souza
 
-Este projeto consiste no desenvolvimento de uma versão digital do jogo de tabuleiro Mancala Kalah, a partir da lógica construída em Python com o framework em Flask, HTML e CSS.
+Este projeto consiste no desenvolvimento de uma versão digital do jogo de tabuleiro Mancala Kalah, utilizando Python, o framework Flask e as linguagens HTML e CSS para a construção e estilização da interface.
 
 O objetivo do jogo é conquistar a maior quantidade de sementes em seu depósito (Kalah) ao final da partida. A aplicação permite que dois jogadores participem da mesma partida, alternando suas jogadas por meio de uma interface acessada pelo navegador.
 
@@ -34,7 +34,7 @@ Para executar o projeto, são necessários:
 - Navegador de internet para acessar a aplicação.
 - Biblioteca Flask 3.1.3, instalada por meio do arquivo `requirements.txt`.
 
-O projeto foi desenvolvido utilizando o sistema operacional Windows. A execução deve ser verificada no ambiente de teste descrito ao final deste documento.
+O projeto foi desenvolvido e testado no sistema operacional Windows 10 Pro (versão 22H2).
 
 Não é necessário instalar ferramentas externas adicionais para executar o jogo.
 
@@ -42,6 +42,7 @@ Não é necessário instalar ferramentas externas adicionais para executar o jog
 
 A estrutura do projeto está organizada da seguinte forma:
 
+```text
 Mancala-Kalah/
 │
 ├── mancala.py
@@ -54,8 +55,10 @@ Mancala-Kalah/
 │
 └── static/
     └── style.css
+```
 
-Identificação dos arquivos:
+**Identificação dos arquivos:**
+
 - `mancala.py`: arquivo principal, responsável pela lógica do jogo, pelas funções e pelas rotas Flask.
 - `templates/index.html`: contém a estrutura da interface do jogo.
 - `static/style.css`: responsável pela estilização visual da aplicação.
@@ -64,7 +67,7 @@ Identificação dos arquivos:
 
 ## 1.3 Clonagem do repositório
 
-Para obter o projeto, abra um terminal e execute os comandos abaixo, substituindo o endereço pelo link real do repositório:
+Para obter o projeto, abra um terminal e execute os seguintes comandos:
 
 ```bash
 git clone https://github.com/nicolymms/Mancala-Kalah-CPE-26.2.git
@@ -75,18 +78,18 @@ cd Mancala-Kalah-CPE-26.2
 
 No Windows, utilizando o PowerShell, para criar um ambiente virtual na pasta do projeto:
 
-```bash
+```powershell
 py -m venv .venv
 ```
 Para ativar o ambiente virtual:
 
-```bash
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
 Com o ambiente virtual ativado, instale as dependências:
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
 ```
 
@@ -124,7 +127,7 @@ http://127.0.0.1:5000/
 
 ### Exemplo de uso
 
-Após o acesso da aplicação, o usuário visualiza o tabuleiro inicial do Mancala Kalah, com quatro sementes em cada uma das doze casas e os dois depósitos (Kalah) vazios.
+Com o acesso à aplicação, o usuário visualiza o tabuleiro inicial do Mancala Kalah, com quatro sementes em cada uma das doze casas e os dois depósitos (Kalah) vazios.
 
 O jogador que inicia a partida é escolhido aleatoriamente pelo programa.
 
