@@ -234,31 +234,6 @@ h1 {
     font-family: Georgia, serif;
 }
 
-.placar p {
-    color: #34432f;
-    font-size: 17px;
-    margin: 10px 0;
-}
-
-/* PLACAR */
-.placar {
-    max-width: 500px;
-    margin: 25px auto;
-    padding: 20px 25px;
-    background-color: #e8e5d1;
-    border: 2px solid #c6c0a0;
-    border-radius: 20px;
-    box-shadow: 0 5px 12px rgba(55, 35, 20, 0.12);
-    text-align: center;
-}
-
-.placar h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    color: #34432f;
-    font-family: Georgia, serif;
-}
-
 /* CARTÕES DOS JOGADORES */
 .pontuacoes {
     display: flex;
@@ -275,7 +250,8 @@ h1 {
     color: #34432f;
 }
 
-.vez-atual {
+.pontuacao-jogador.vez-atual,
+.jogador.vez-atual {
     border: 3px solid #657b57;
     box-shadow: 0 0 8px rgba(83, 107, 69, 0.20);
     background-color: #c2c9ad;
@@ -300,6 +276,10 @@ h1 {
 .pontuacao-jogador.lider {
     background-color: #34432f;
     border-color: #34432f;
+    color: #f5f0df;
+}
+
+.pontuacao-jogador.lider p {
     color: #f5f0df;
 }
 
@@ -546,6 +526,6 @@ h1 {
     }
 }
 
-.pontuacao-jogador.vez-atual p {
-    color: #f5f1e5;
+.deposito.vez-atual h2 {
+    color: #ffffff;
 }
