@@ -395,7 +395,6 @@ def reiniciar():
 
     return redirect(url_for("inicio"))
 
-
 # Executa o servidor Flask quando este arquivo é iniciado diretamente.
 if __name__ == "__main__":
     app.run(debug=True)
