@@ -545,3 +545,7 @@ h1 {
         overflow-x: auto;
     }
 }
+
+.pontuacao-jogador.vez-atual p {
+    color: #f5f1e5;
+}
