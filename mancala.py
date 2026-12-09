@@ -41,10 +41,10 @@ def inicio():
 
             # Registra os dados iniciais do movimento no histórico.
             jogo["historico"].append({
-            "jogador": player,
-            "casa": casa_escolhida,
-            "captura": 0,
-            "jogada_extra": False
+                "jogador": player,
+                "casa": casa_escolhida,
+                "captura": 0,
+                "jogada_extra": False
             })
 
             # Atualiza a quantidade total de movimentos realizados.
