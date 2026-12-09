@@ -2,7 +2,7 @@
 
 ## 1. Descrição do projeto
 
-**Autora:** Nicoly Mariano Muniz de Souza (Matrícula: 262021508)
+**Autora:** Nicoly Mariano Muniz de Souza 
 
 Este projeto consiste no desenvolvimento de uma versão digital do jogo de tabuleiro Mancala Kalah, utilizando Python, o framework Flask e as linguagens HTML e CSS para a construção e estilização da interface.
 
