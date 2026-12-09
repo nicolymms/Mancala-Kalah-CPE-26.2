@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=2) }}">
     <title>Mancala Kalah</title>
 </head>
 
@@ -37,33 +37,33 @@
             </p>
             <p>
                 O depósito do adversário deve ser pulado durante
-            a distribuição.
+                a distribuição.
             </p>
 
             <h3>Jogada extra</h3>
             <p>
                 Se a última semente cair no seu próprio depósito,
-            você ganha outra jogada.
+                você ganha outra jogada.
             </p>
 
             <h3>Captura de sementes</h3>
             <p>
                 Se a última semente cair em uma casa vazia do seu
-            lado e a casa oposta do adversário tiver sementes,
-            você captura todas as sementes dessas duas casas
-            e as coloca no seu depósito.
+                lado e a casa oposta do adversário tiver sementes,
+                você captura todas as sementes dessas duas casas
+                e as coloca no seu depósito.
             </p>
 
             <h3>Fim da partida</h3>
             <p>
                 A partida termina quando todas as casas de um
-            dos jogadores ficam vazias. As sementes restantes
-            são transferidas para o depósito do outro jogador.
+                dos jogadores ficam vazias. As sementes restantes
+                são transferidas para o depósito do outro jogador.
             </p>
             <p>
                 Vence quem tiver mais sementes no depósito.
-            Se os dois tiverem a mesma quantidade, ocorre
-            um empate.
+                Se os dois tiverem a mesma quantidade, ocorre
+                um empate.
             </p>
         </div>
     </details>
@@ -118,7 +118,7 @@
     <div class="tabuleiro" id="tabuleiro">
 
         <!-- Depósito do jogador 2 -->
-        <div class="deposito">
+        <div class="deposito {% if player == 2 and not resultado %}vez-atual{% endif %}">
             <p>Depósito<br>Jogador 2</p>
             <h2>{{ tabuleiro[13] }}</h2>
         </div>
@@ -184,7 +184,7 @@
         </div>
 
         <!-- Depósito do jogador 1 -->
-        <div class="deposito">
+        <div class="deposito {% if player == 1 and not resultado %}vez-atual{% endif %}">
             <p>Depósito<br>Jogador 1</p>
             <h2>{{ tabuleiro[6] }}</h2>
         </div>
